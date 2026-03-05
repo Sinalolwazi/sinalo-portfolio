@@ -1,0 +1,399 @@
+/* ============================================
+   Custom Styles for Sinalo Kebetwana Portfolio
+   ============================================ */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600;700&display=swap');
+
+/* Root Variables */
+:root {
+  --brand-blue: #3B82F6;
+  --light-gray: #f9fafb;
+  --dark-gray: #111827;
+  --grid-color: rgba(0, 0, 0, 0.03);
+}
+
+.dark {
+  --grid-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* Only disable overflow on homepage */
+body.no-scroll {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Grid Background Pattern */
+.grid-background {
+  background-color: var(--light-gray);
+  background-image: 
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center center;
+}
+
+.dark .grid-background {
+  background-color: var(--dark-gray);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.handwritten {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 50%, #1D4ED8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+}
+
+/* Hand-drawn Underline Effect */
+.hand-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.hand-underline::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  bottom: -5px;
+  width: 104%;
+  height: 12px;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 0 5 Q 25 2, 50 5 T 100 5' stroke='%233B82F6' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 100px 10px;
+  opacity: 0.6;
+}
+
+.dark .hand-underline::after {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 0 5 Q 25 2, 50 5 T 100 5' stroke='%2360A5FA' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Avatar Styles */
+.avatar-container {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(59, 130, 246, 0.4);
+}
+
+.avatar-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dock Navigation Styles */
+.dock-container {
+  position: fixed;
+  bottom: 20px; /* reduced from 30px */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  animation: dockSlideUp 0.6s ease-out;
+}
+
+@keyframes dockSlideUp {
+  from {
+    bottom: -80px; /* updated */
+    opacity: 0;
+  }
+  to {
+    bottom: 20px; /* updated */
+    opacity: 1;
+  }
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* reduced */
+  padding: 8px 14px; /* smaller height + width */
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 40px; /* slightly smaller */
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1),
+              0 1px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .dock {
+  background: rgba(31, 41, 55, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3),
+              0 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+.dock-icon {
+  width: 34px; /* smaller from 44px */
+  height: 34px; /* smaller from 44px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #6B7280;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.dark .dock-icon {
+  color: #9CA3AF;
+}
+
+.dock-icon:hover {
+  transform: translateY(-4px) scale(1.07); /* softened animation */
+  color: var(--brand-blue);
+}
+
+.dock-icon.active {
+  color: var(--brand-blue);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.dark .dock-icon.active {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.dock-icon i {
+  font-size: 16px; /* reduced from 20px */
+}
+
+/* Dock Divider */
+.dock-divider {
+  width: 1px;
+  height: 22px; /* reduced from 30px */
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0 6px;
+}
+
+
+.dark .dock-divider {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--brand-blue);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(180deg) scale(1.1);
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.dark .theme-toggle {
+  background: rgba(251, 191, 36, 0.1);
+  color: #FCD34D;
+}
+
+.dark .theme-toggle:hover {
+  background: rgba(251, 191, 36, 0.2);
+}
+
+/* Handwritten Links */
+.handwritten-link {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+  display: inline-block;
+}
+
+.dark .handwritten-link {
+  color: #D1D5DB;
+}
+
+.handwritten-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.handwritten-link:hover {
+  color: var(--brand-blue);
+}
+
+.handwritten-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Content Container */
+.content-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 120px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Homepage specific - no scroll */
+.home-container {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Card Styles */
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dark .card {
+  background: rgba(31, 41, 55, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.dark .card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dock {
+    padding: 10px 16px;
+    gap: 6px;
+  }
+  
+  .dock-icon {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .dock-icon i {
+    font-size: 18px;
+  }
+  
+  .avatar-container {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .handwritten-link {
+    font-size: 1.25rem;
+  }
+  
+  .content-container {
+    padding: 20px 15px 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dock-container {
+    bottom: 20px;
+  }
+  
+  .dock {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  
+  .dock-icon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .dock-icon i {
+    font-size: 16px;
+  }
+  
+  .dock-divider {
+    height: 24px;
+    margin: 0 4px;
+  }
+}
+
+/* Smooth Transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #3B82F6;
+}
